@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arham Fulfagar — Singer, Storyteller, Creator. Eight songs. One year. Built independently.">
+<title>Arham Fulfagar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#f0ebe0;
+  --cream2:#e8e1d4;
+  --cream3:#ddd5c5;
+  --ink:#18160f;
+  --ink2:#2e2b23;
+  --muted:#7a7060;
+  --warm:#b8a882;
+  --navy:#1a2340;
+  --rule:rgba(120,105,80,.15);
+  --ff:'Cormorant',serif;
+  --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit}
+
+/* GRAIN OVERLAY */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;mix-blend-mode:multiply;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.4rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(240,235,224,.95);
+  border-color:var(--rule);
+  backdrop-filter:blur(10px);
+}
+.nav-name{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:8rem 3.5rem 5rem;
+  position:relative;z-index:2;
+  background:var(--cream);
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:2rem;
+}
+.hero-name{
+  font-size:clamp(4.5rem,8vw,8.5rem);
+  font-weight:300;font-style:italic;
+  line-height:.9;letter-spacing:-.02em;
+  color:var(--ink);margin-bottom:2.5rem;
+}
+.hero-desc{
+  font-size:1.05rem;font-weight:300;line-height:1.85;
+  color:var(--muted);max-width:380px;margin-bottom:1rem;font-style:italic;
+}
+.hero-desc strong{color:var(--ink);font-style:normal;font-weight:300}
+.hero-sub{
+  font-size:.92rem;line-height:1.8;color:var(--muted);
+  max-width:360px;margin-bottom:3rem;font-style:italic;
+}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn-dark{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.85rem 2rem;background:var(--ink);color:var(--cream);
+  border:none;transition:opacity .2s;display:inline-block;
+}
+.btn-dark:hover{opacity:.8}
+.btn-outline{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.85rem 2rem;background:transparent;color:var(--ink);
+  border:.5px solid rgba(24,22,15,.3);transition:border-color .2s;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--ink)}
+.hero-right{
+  position:relative;overflow:hidden;
+  background:var(--cream2);
+}
+.hero-right img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  filter:sepia(6%) contrast(1.02);
+  transition:transform 8s ease;
+}
+.hero-right:hover img{transform:scale(1.03)}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:3.5rem;z-index:3;
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:.75rem;
+}
+.hero-scroll::before{content:'';display:block;width:.5px;height:32px;background:var(--warm);opacity:.6}
+
+/* ─── YEAR ONE ─── */
+.year-one{
+  background:var(--navy);color:var(--cream);
+  padding:6rem 3.5rem;
+}
+.year-one-label{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(240,235,224,.35);margin-bottom:2rem;
+}
+.year-one-h{
+  font-size:clamp(2.5rem,5vw,5rem);font-weight:300;font-style:italic;
+  line-height:1.05;color:var(--cream);margin-bottom:1.5rem;
+}
+.year-one-sub{
+  font-size:1rem;line-height:1.8;color:rgba(240,235,224,.5);
+  max-width:480px;font-style:italic;margin-bottom:4rem;
+}
+.year-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border-top:1px solid rgba(240,235,224,.1);
+}
+.year-stat{
+  padding:2rem 0 0;
+  border-right:1px solid rgba(240,235,224,.08);
+  padding-right:2rem;margin-right:2rem;
+}
+.year-stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.year-stat-val{
+  font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;font-style:italic;
+  color:var(--cream);line-height:1;
+}
+.year-stat-label{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(240,235,224,.35);margin-top:.4rem;
+}
+.progress-wrap{margin-top:3rem}
+.progress-track{
+  width:100%;height:1px;
+  background:rgba(240,235,224,.1);position:relative;margin-bottom:.75rem;
+}
+.progress-fill{
+  height:100%;background:var(--warm);
+  width:0%;transition:width 2s cubic-bezier(.23,1,.32,1);
+  position:relative;
+}
+.progress-fill::after{
+  content:'';position:absolute;right:-1px;top:50%;
+  transform:translateY(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--cream);
+}
+.progress-text{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;
+  color:rgba(240,235,224,.3);
+}
+
+/* ─── FULL BLEED ─── */
+.full-bleed{
+  height:70vh;overflow:hidden;position:relative;
+}
+.full-bleed img{
+  width:100%;height:100%;
+  object-fit:cover;object-position:center;
+}
+.full-bleed-dark{filter:brightness(.7)}
+
+/* ─── SECTION BASE ─── */
+.sec{padding:6rem 3.5rem;border-top:1px solid var(--rule)}
+.sec-label{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:3rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.sec-label::after{content:'';flex:0 0 36px;height:.5px;background:var(--rule)}
+
+/* ─── WHY ─── */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.why-text h2{
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:300;font-style:italic;
+  line-height:1.15;color:var(--ink);margin-bottom:2.5rem;
+}
+.why-text p{
+  font-size:1rem;line-height:2;color:var(--muted);margin-bottom:1.25rem;
+  font-style:italic;
+}
+.why-text p em{color:var(--ink);font-style:normal}
+.why-text p.big{font-size:1.1rem;color:var(--ink);margin-top:2rem;font-style:italic}
+.why-img{overflow:hidden;position:relative}
+.why-img img{
+  width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;
+  filter:sepia(5%);transition:transform .6s;
+}
+.why-img:hover img{transform:scale(1.03)}
+.why-caption{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-top:.75rem;
+}
+
+/* ─── PHOTO MOSAIC ─── */
+.mosaic{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  grid-template-rows:300px 300px;
+  gap:4px;
+  border-top:1px solid var(--rule);
+}
+.mosaic-item{overflow:hidden;position:relative}
+.mosaic-item img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s;filter:sepia(5%)}
+.mosaic-item:hover img{transform:scale(1.04)}
+.mosaic-item.tall{grid-row:span 2}
+
+/* ─── SONGS ─── */
+.songs-intro{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem;
+}
+.songs-h{
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:300;font-style:italic;
+  line-height:1.1;color:var(--ink);
+}
+.songs-note{
+  font-size:.92rem;line-height:1.8;color:var(--muted);font-style:italic;
+  border-left:1px solid var(--rule);padding-left:1.5rem;
+}
+.songs-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--rule);
+}
+.song-card{
+  background:var(--cream);padding:2rem 1.5rem;
+  transition:background .2s;cursor:default;
+}
+.song-card:hover{background:var(--cream2)}
+.song-num{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.15em;
+  color:var(--muted);margin-bottom:1rem;
+}
+.song-title{
+  font-size:1.4rem;font-style:italic;font-weight:300;
+  color:var(--ink);line-height:1.1;margin-bottom:.75rem;
+}
+.song-status{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--warm);
+}
+
+/* ─── SUPPORT ─── */
+.support-sec{background:var(--ink);color:var(--cream);padding:6rem 3.5rem}
+.support-label{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(240,235,224,.3);margin-bottom:2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.support-label::after{content:'';flex:0 0 36px;height:.5px;background:rgba(240,235,224,.1)}
+.support-h{
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:300;font-style:italic;
+  line-height:1.1;color:var(--cream);margin-bottom:1rem;max-width:600px;
+}
+.support-sub{
+  font-size:.95rem;line-height:1.85;color:rgba(240,235,224,.45);
+  font-style:italic;max-width:500px;margin-bottom:4rem;
+}
+
+/* NOTES WIDGET */
+.notes-widget{margin-bottom:4rem}
+.notes-meta{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;
+  color:rgba(240,235,224,.3);margin-bottom:2rem;
+}
+.stepper-row{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.stepper-lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,235,224,.35)}
+.stepper{display:flex;align-items:center;border:.5px solid rgba(240,235,224,.2)}
+.stepper button{
+  width:40px;height:40px;background:transparent;border:none;
+  font-size:1.1rem;color:var(--cream);transition:background .2s;
+}
+.stepper button:hover{background:rgba(240,235,224,.08)}
+.stepper-n{font-family:var(--mono);font-size:.85rem;width:52px;text-align:center;color:var(--cream)}
+.notes-summary{
+  background:var(--cream);color:var(--ink);
+  padding:1.5rem 1.75rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;margin-bottom:.75rem;
+}
+.notes-name{font-size:1.2rem;font-style:italic;font-weight:300}
+.notes-desc{font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.notes-amt{font-family:var(--mono);font-size:1.5rem;font-weight:300}
+.contribute-btn{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.9rem;background:var(--cream);color:var(--ink);
+  border:none;width:100%;transition:background .2s;
+}
+.contribute-btn:hover{background:var(--cream2)}
+
+/* TIERS */
+.tiers-label{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,235,224,.3);margin-bottom:1.5rem;
+}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(240,235,224,.08)}
+.tier{background:var(--ink);padding:2rem 1.25rem;transition:background .25s;cursor:default}
+.tier:hover{background:#222018}
+.tier-price{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;
+  color:var(--warm);margin-bottom:.75rem;
+}
+.tier-name{
+  font-size:1.2rem;font-style:italic;font-weight:300;
+  color:var(--cream);margin-bottom:1rem;
+}
+.tier-perks{list-style:none}
+.tier-perks li{
+  font-size:.82rem;line-height:1.75;color:rgba(240,235,224,.4);
+  font-style:italic;padding:.3rem 0;
+  border-bottom:.5px solid rgba(240,235,224,.06);
+}
+.tier-perks li:last-child{border-bottom:none}
+.tier-perks li strong{color:rgba(240,235,224,.75);font-weight:300;font-style:normal}
+
+/* ─── PARTNER ─── */
+.partner-sec{
+  padding:6rem 3.5rem;border-top:1px solid var(--rule);
+  background:var(--cream2);
+}
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.partner-text h2{
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:300;font-style:italic;
+  color:var(--ink);margin-bottom:1.5rem;line-height:1.1;
+}
+.partner-text p{font-size:.95rem;line-height:1.9;color:var(--muted);font-style:italic;margin-bottom:1rem}
+.partner-offers{list-style:none;margin:1.5rem 0 2rem}
+.partner-offers li{
+  display:flex;gap:1rem;align-items:baseline;
+  font-size:.88rem;line-height:1.7;color:var(--muted);
+  padding:.5rem 0;border-bottom:.5px solid var(--rule);font-style:italic;
+}
+.partner-offers li::before{content:'—';color:var(--warm);flex-shrink:0}
+.partner-offers li span{color:var(--ink)}
+.partner-img{overflow:hidden}
+.partner-img img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;filter:sepia(5%)}
+
+/* ─── ABOUT ─── */
+.about-sec{
+  padding:6rem 3.5rem;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+}
+.about-img-wrap{overflow:hidden}
+.about-img-wrap img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;
+  filter:sepia(5%);
+}
+.about-text{}
+.about-tag{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.5rem;
+}
+.about-name{
+  font-size:clamp(2.5rem,4vw,4rem);font-weight:300;font-style:italic;
+  line-height:.95;color:var(--ink);margin-bottom:2rem;
+}
+.about-copy{font-size:.95rem;line-height:1.95;color:var(--muted);font-style:italic;margin-bottom:1rem}
+.about-copy em{color:var(--ink);font-style:normal}
+
+/* ─── MUSIC ─── */
+.music-sec{padding:6rem 3.5rem;border-top:1px solid var(--rule)}
+.music-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.music-embed{background:var(--cream2);overflow:hidden}
+.music-embed iframe{display:block;width:100%}
+.music-yt{
+  background:var(--cream2);padding:3rem;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:352px;
+}
+.music-yt h3{
+  font-size:clamp(1.5rem,2.5vw,2.2rem);font-style:italic;font-weight:300;
+  color:var(--ink);margin-bottom:1rem;
+}
+.music-yt p{font-size:.9rem;line-height:1.85;color:var(--muted);font-style:italic}
+
+/* ─── FOOTER ─── */
+.footer-sec{
+  background:var(--ink2);color:var(--cream);
+  padding:8rem 3.5rem 5rem;text-align:center;
+}
+.footer-h{
+  font-size:clamp(2.5rem,6vw,6rem);font-weight:300;font-style:italic;
+  line-height:.95;color:var(--cream);margin-bottom:1.5rem;
+}
+.footer-sub{
+  font-size:1rem;font-style:italic;
+  color:rgba(240,235,224,.4);margin-bottom:4rem;line-height:1.8;
+}
+.footer-links{display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-bottom:5rem}
+.footer-link{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(240,235,224,.35);transition:color .2s;
+}
+.footer-link:hover{color:var(--cream)}
+.footer-copy{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(240,235,224,.15);
+}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav{padding:1.25rem 1.5rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:7rem 1.5rem 3rem}
+  .hero-right{height:60vw}
+  .hero-scroll{display:none}
+  .year-one{padding:4rem 1.5rem}
+  .year-stats{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .year-stat{border-right:none;padding-right:0;margin-right:0}
+  .full-bleed{height:50vw}
+  .sec,.partner-sec,.about-sec,.music-sec,.support-sec,.footer-sec{padding-left:1.5rem;padding-right:1.5rem}
+  .why-grid,.songs-intro,.partner-grid,.about-sec,.music-grid{grid-template-columns:1fr;gap:2.5rem}
+  .songs-grid{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr 1fr}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .mosaic-item.tall{grid-row:span 1}
+  .footer-h{font-size:clamp(2rem,10vw,4rem)}
+}
+</style>
+</head>
+<body>
+
+<nav id="sitenav">
+  <div class="nav-name">Arham Fulfagar</div>
+  <div class="nav-links">
+    <a href="#why">Story</a>
+    <a href="#yearone">Year One</a>
+    <a href="#songs">Songs</a>
+    <a href="#support">Become Part Of It</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Singer · Storyteller · Creator · Bangalore</div>
+    <h1 class="hero-name">Arham<br>Fulfagar</h1>
+    <p class="hero-desc">Music. Stories. <strong>Everything in between.</strong></p>
+    <p class="hero-sub">I'm independently releasing eight songs over the next year and documenting everything that happens along the way.</p>
+    <div class="hero-btns">
+      <a href="#support" class="btn-dark">Become Part Of It</a>
+      <a href="#why" class="btn-outline">Follow The Journey</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="images/portrait-white.jpg" alt="Arham Fulfagar">
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ═══ YEAR ONE ═══ -->
+<section class="year-one reveal" id="yearone">
+  <div class="year-one-label">Year One</div>
+  <h2 class="year-one-h">Eight songs.<br>One year.<br>Built independently.</h2>
+  <p class="year-one-sub">₹3.83L raised so far towards an ₹18.09L independent release project.</p>
+  <div class="year-stats">
+    <div class="year-stat">
+      <div class="year-stat-val">₹3.83L</div>
+      <div class="year-stat-label">Raised</div>
+    </div>
+    <div class="year-stat">
+      <div class="year-stat-val">8</div>
+      <div class="year-stat-label">Songs</div>
+    </div>
+    <div class="year-stat">
+      <div class="year-stat-val">12</div>
+      <div class="year-stat-label">Months</div>
+    </div>
+    <div class="year-stat">
+      <div class="year-stat-val">100%</div>
+      <div class="year-stat-label">Independent</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="pfill"></div>
+    </div>
+    <div class="progress-text">21.2% of ₹18.09L · every contribution moves this forward</div>
+  </div>
+</section>
+
+<!-- ═══ FULL BLEED 1 ═══ -->
+<div class="full-bleed">
+  <img src="images/bombay-crowd.jpg" alt="Bombay" class="full-bleed-dark">
+</div>
+
+<!-- ═══ WHY THIS EXISTS ═══ -->
+<section class="sec reveal" id="why">
+  <div class="sec-label">Why this exists</div>
+  <div class="why-grid">
+    <div class="why-text">
+      <h2>I started writing poems<br>in school.</h2>
+      <p>Then came songs. Then cameras. Then stages. At some point I stopped trying to separate them — <em>the music, the videos, the editing, the performing, the storytelling.</em> They're all part of the same thing.</p>
+      <p>For the last few years I've been figuring out what kind of artist I want to be. <em>These eight songs are a big step in that direction.</em></p>
+      <p>I document everything first and find the meaning later. That's how I edit video. That's how I live.</p>
+      <p class="big">This website is where I'm documenting the process as it happens.</p>
+    </div>
+    <div>
+      <div class="why-img">
+        <img src="images/bw-singing.jpg" alt="Performing">
+      </div>
+      <div class="why-caption">Live performance — Bangalore</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO MOSAIC ═══ -->
+<div class="mosaic reveal">
+  <div class="mosaic-item tall">
+    <img src="images/stage-profile.jpg" alt="Stage">
+  </div>
+  <div class="mosaic-item">
+    <img src="images/teal-mic.jpg" alt="Mic">
+  </div>
+  <div class="mosaic-item">
+    <img src="images/backstage.jpg" alt="Backstage">
+  </div>
+  <div class="mosaic-item">
+    <img src="images/antisocial-stage.jpg" alt="antiSOCIAL">
+  </div>
+  <div class="mosaic-item">
+    <img src="images/purple-guitar.jpg" alt="Guitar">
+  </div>
+</div>
+
+<!-- ═══ FULL BLEED 2 ═══ -->
+<div class="full-bleed">
+  <img src="images/big-stage.jpg" alt="Big stage" style="object-position:center 35%">
+  <div style="position:absolute;bottom:3rem;left:3.5rem;font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,235,224,.4)">The songs deserve a chance. Not just to exist. To be heard.</div>
+</div>
+
+<!-- ═══ THE SONGS ═══ -->
+<section class="sec reveal" id="songs">
+  <div class="sec-label">The songs</div>
+  <div class="songs-intro">
+    <h2 class="songs-h">Eight songs.<br>Made right.<br>Or not at all.</h2>
+    <p class="songs-note">Each song is being produced, recorded, mixed and released independently. No label. No compromise. The full budget across all eight songs is ₹18.09L.</p>
+  </div>
+  <div class="songs-grid">
+    <div class="song-card"><div class="song-num">01</div><div class="song-title">Dilkashi</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">02</div><div class="song-title">Ajnabi</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">03</div><div class="song-title">Deewana</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">04</div><div class="song-title">Shayari</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">05</div><div class="song-title">Sach Mera</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">06</div><div class="song-title">Mai Bhi Naya</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">07</div><div class="song-title">Kal Jo Tum</div><div class="song-status">In progress</div></div>
+    <div class="song-card"><div class="song-num">08</div><div class="song-title">Thi Hi Nahi</div><div class="song-status">In progress</div></div>
+  </div>
+</section>
+
+<!-- ═══ BECOME PART OF IT ═══ -->
+<section class="support-sec reveal" id="support">
+  <div class="support-label">Become Part Of It</div>
+  <h2 class="support-h">This isn't a donation.<br>It's a contribution<br>to something real.</h2>
+  <p class="support-sub">Every note you give goes directly into making these songs the way they deserve to be made. And you get something back for every single one.</p>
+
+  <div class="notes-widget">
+    <div class="notes-meta">1 note = ₹500 &nbsp;·&nbsp; 10 notes = 1 bar = ₹5,000</div>
+    <div class="stepper-row">
+      <span class="stepper-lbl">How many notes?</span>
+      <div class="stepper">
+        <button onclick="changeNotes(-1)">−</button>
+        <div class="stepper-n" id="nc">1</div>
+        <button onclick="changeNotes(1)">+</button>
+      </div>
+    </div>
+    <div class="notes-summary">
+      <div>
+        <div class="notes-name" id="nn">1 Note</div>
+        <div class="notes-desc" id="nd">early listen + credit on release</div>
+      </div>
+      <div class="notes-amt" id="na">₹500</div>
+    </div>
+    <button class="contribute-btn" onclick="handleContribute()">Contribute →</button>
+  </div>
+
+  <div class="tiers-label">What you get</div>
+  <div class="tiers">
+    <div class="tier">
+      <div class="tier-price">₹500–4,500</div>
+      <div class="tier-name">Listener</div>
+      <ul class="tier-perks">
+        <li><strong>Early access</strong> to a song before it drops</li>
+        <li><strong>Your name</strong> in every release caption</li>
+        <li>Project updates</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier-price">₹5,000</div>
+      <div class="tier-name">Studio Pass</div>
+      <ul class="tier-perks">
+        <li>Everything above</li>
+        <li><strong>Limited t-shirt</strong> made in Bangalore</li>
+        <li><strong>Handwritten note</strong> from Arham</li>
+        <li>Behind-the-scenes content</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier-price">₹25,000</div>
+      <div class="tier-name">Inner Circle</div>
+      <ul class="tier-perks">
+        <li>Everything above</li>
+        <li><strong>Live call</strong> — Arham plays you a song. Just you.</li>
+        <li>Private project updates</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tier-price">₹50,000</div>
+      <div class="tier-name">Executive Producer</div>
+      <ul class="tier-perks">
+        <li>Everything above</li>
+        <li><strong>Lunch</strong>, wherever you are in India</li>
+        <li>Featured in campaign content</li>
+        <li>Name in release credits</li>
+      </ul>
+    </div>
+    <div class="tier" style="border-top:1px solid var(--warm)">
+      <div class="tier-price">₹1,00,000</div>
+      <div class="tier-name">Founding Patron</div>
+      <ul class="tier-perks">
+        <li>Everything above</li>
+        <li><strong>Arham writes you a song.</strong> Yours. Forever.</li>
+        <li>Permanent acknowledgement</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PARTNER ═══ -->
+<section class="partner-sec reveal" id="partner">
+  <div class="sec-label">For brands</div>
+  <div class="partner-grid">
+    <div class="partner-text">
+      <h2>Partner With<br>The Project.</h2>
+      <p>This project is being funded through a combination of personal investment, royalties, community support and aligned partnerships.</p>
+      <p>If your brand believes in independent music and meaningful storytelling — let's talk.</p>
+      <ul class="partner-offers">
+        <li><span>Integration in the YouTube & Instagram campaign series</span></li>
+        <li><span>Shoutout in content reaching 30k+ engaged followers</span></li>
+        <li><span>Logo in video credits and release descriptions</span></li>
+        <li><span>Association across 8 song launches over 12 months</span></li>
+        <li><span>Custom collaborations — open to creative ideas</span></li>
+      </ul>
+      <a href="mailto:hello@arhamfulfagar.com" class="btn-dark">Become A Partner</a>
+    </div>
+    <div class="partner-img">
+      <img src="images/crowd-silhouette.jpg" alt="Live show">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-sec reveal" id="about">
+  <div class="about-img-wrap">
+    <img src="images/blue-portrait.jpg" alt="Arham Fulfagar">
+  </div>
+  <div class="about-text">
+    <div class="about-tag">About</div>
+    <h2 class="about-name">Arham<br>Fulfagar</h2>
+    <p class="about-copy">Born in Guwahati. Built in Mumbai. Currently in Bangalore.</p>
+    <p class="about-copy"><em>Singer. Storyteller. Creator.</em></p>
+    <p class="about-copy">I started writing poems in school. I haven't really stopped since. The songs, the videos, the shows — it's all the same thing wearing different clothes.</p>
+    <p class="about-copy">I document everything first and find the meaning later.</p>
+  </div>
+</section>
+
+<!-- ═══ MUSIC ═══ -->
+<section class="music-sec reveal" id="music">
+  <div class="sec-label">Listen</div>
+  <div class="music-grid">
+    <div class="music-embed">
+      <iframe src="https://open.spotify.com/embed/artist/4ul4X6GIdmYLXjWpsYRU4E?utm_source=generator" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="music-yt">
+      <div>
+        <h3>More on<br>YouTube</h3>
+        <p>Live sessions, behind the scenes, and campaign reels — all on the channel. More dropping through the year.</p>
+      </div>
+      <a href="https://www.youtube.com/arhumm" target="_blank" rel="noreferrer" class="btn-dark" style="display:inline-block;margin-top:2rem;text-align:center">Watch on YouTube →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer-sec" id="connect">
+  <h2 class="footer-h reveal">I'm doing this<br>anyway.</h2>
+  <p class="footer-sub reveal">If you'd like to be part of it,<br>I'd love to have you along.</p>
+  <div class="footer-links reveal">
+    <a href="https://www.instagram.com/arhumm__/" target="_blank" rel="noreferrer" class="footer-link">Instagram ↗</a>
+    <a href="https://www.youtube.com/arhumm" target="_blank" rel="noreferrer" class="footer-link">YouTube ↗</a>
+    <a href="https://open.spotify.com/artist/4ul4X6GIdmYLXjWpsYRU4E" target="_blank" rel="noreferrer" class="footer-link">Spotify ↗</a>
+  </div>
+  <div class="footer-copy">arhamfulfagar.com · made independently · 2025</div>
+</footer>
+
+<script>
+// Nav
+window.addEventListener('scroll',()=>{
+  document.getElementById('sitenav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Reveal
+const revEls=document.querySelectorAll('.reveal');
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+revEls.forEach(el=>ro.observe(el));
+
+// Progress bar
+const pf=document.getElementById('pfill');
+const po=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){pf.style.width='21.2%';po.unobserve(e.target)}});
+},{threshold:.5});
+po.observe(pf);
+
+// Notes stepper
+let notes=1;
+function changeNotes(d){
+  notes=Math.max(1,notes+d);
+  document.getElementById('nc').textContent=notes;
+  const amt=notes*500;
+  document.getElementById('na').textContent='₹'+amt.toLocaleString('en-IN');
+  const bars=Math.floor(notes/10);
+  let name,desc;
+  if(notes>=200){name='Founding Patron';desc='arham writes you a song — yours forever'}
+  else if(notes>=100){name='Executive Producer';desc='lunch + campaign feature + credits'}
+  else if(notes>=50){name='Inner Circle';desc='live call + arham plays you a song'}
+  else if(notes>=10){name='Studio Pass ('+bars+' Bar'+(bars>1?'s':'')+')';desc='t-shirt + handwritten note + early listen'}
+  else{name=notes+' Note'+(notes>1?'s':'');desc='early listen + credit on every release'}
+  document.getElementById('nn').textContent=name;
+  document.getElementById('nd').textContent=desc;
+}
+
+function handleContribute(){
+  // Replace this URL with your Razorpay payment link
+  alert('Payment link coming soon.\nDM @arhumm__ on Instagram to contribute now.');
+}
+</script>
+</body>
+</html>
